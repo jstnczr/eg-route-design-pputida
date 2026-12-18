@@ -1,5 +1,7 @@
 cobra==0.32.1
 pandas==2.3.3
-numpy==2.5.3
+numpy==2.5.4
 scipy
 equilibrator-api
+matplotlib
+pillow

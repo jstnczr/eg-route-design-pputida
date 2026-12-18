@@ -1,0 +1,13 @@
+part,case,value,note
+A,"native, unmodified",0.5088,
+A,"SACA, GCALDD deleted",0.6404,as modelled in the report
+A,"SACA, GCALDD intact",0.6404,construct as described
+A,GCALDD flux with both available,0.0,native branch unused
+A,ACPS flux with both available,35.0,carries all substrate
+B,Native glycerate,0.5088,polymer_C=35.614; CO2=34.386; O2=39.421
+B,SACA,0.6404,polymer_C=44.825; CO2=25.175; O2=26.987
+B,native GLXCL CO2,17.807,carboligase
+B,native PDH CO2,17.193,pyruvate dehydrogenase
+C,naive carbon-to-acetyl-CoA gain,1.0,on paper
+C,observed polymer gain,0.2586,from the model
+C,electron-balance ceiling,0.9259,gamma ratio

@@ -1,3 +1,8 @@
 .venv/
 __pycache__/
 *.pyc
+
+# OS and editor cruft
+desktop.ini
+Thumbs.db
+.DS_Store

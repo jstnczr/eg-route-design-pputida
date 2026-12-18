@@ -25,10 +25,13 @@ script,quantity,computed,manuscript_claim,verdict
 03,SACA  MDF,47.985727,48.0,PASS
 03,SAGA (Ara5P)  MDF,9.413585,9.4,PASS
 03,BHAC  MDF,9.242042,9.2,PASS
-04,  Native glycerate: dominant step share,61.530234,,
-04,  SACA: dominant step share,99.991334,97.0,PASS
-04,  SAGA (Ara5P): dominant step share,45.495251,,
-04,  BHAC: dominant step share,57.442056,,
+04,  Native glycerate: dominant step share,61.530234,61.5,PASS
+04,  SACA: dominant step share,99.991334,100.0,PASS
+04,  SAGA (Ara5P): dominant step share,45.49525,45.5,PASS
+04,  BHAC: dominant step share,57.442056,57.4,PASS
+04b,"  ACPS required, mmol/gDW",0.37066,,
+04b,  kcat to match Native glycerate,8.916104,,
+04b,  kcat to match SAGA (Ara5P),35.674337,,
 05,"SACA, two steps via acetyl-phosphate",0.640354,0.6404,PASS
 05,hypothetical lossless one-step route,0.640354,0.6404,PASS
 05,SACA with maintenance ATP released,0.642857,0.6429,PASS
@@ -42,6 +45,11 @@ script,quantity,computed,manuscript_claim,verdict
 07,max growth at NH4 = 5,0.4697,0.4697,PASS
 07,stoichiometric prediction,0.4698,0.4698,PASS
 07,mcl-PHA ceiling is independent of N,0.6404,0.6404,PASS
+07b,native ceiling at NH4 = 30,0.5088,0.5088,PASS
+07b,native ceiling at NH4 = 1,0.5088,0.5088,PASS
+07b,SACA ceiling at NH4 = 1,0.6404,0.6404,PASS
+07b,native ceiling is flat across all bounds,1.0,1.0,PASS
+07b,SACA ceiling is flat across all bounds,1.0,1.0,PASS
 08,terephthalate strain polymer carbon,17.92,17.92,PASS
 08,"EG strain, native",4.94381,4.94,PASS
 08,"EG strain, with SACA",6.253333,6.25,PASS
@@ -51,3 +59,41 @@ script,quantity,computed,manuscript_claim,verdict
 08,CONSORTIUM GAIN,5.727496,5.73,PASS
 08,PET carbon yield before,0.508085,0.5081,PASS
 08,PET carbon yield after,0.537185,0.5372,PASS
+09,  Native glycerate NH4 10 ceiling: growth,0.843541,0.8435,PASS
+09,  Native glycerate NH4 10 ceiling: yield,0.508775,0.5088,PASS
+09,  Native glycerate NH4 10 realistic: growth,0.843541,0.8435,PASS
+09,  Native glycerate NH4 10 realistic: yield,0.000509,0.0005,PASS
+09,  SACA NH4 2 realistic: growth,0.187896,0.1879,PASS
+09,  SACA NH4 2 realistic: yield,0.523371,0.5234,PASS
+09,  SACA NH4 10 realistic: growth,0.939482,0.9395,PASS
+09,  SACA NH4 10 realistic: yield,0.055439,0.0554,PASS
+09,  SACA NH4 30 ceiling: growth,1.027498,1.0275,PASS
+09,  SACA NH4 30 ceiling: yield,0.640354,0.6404,PASS
+10,  Native glycerate: enzymes absent from KT2440,0.0,0.0,PASS
+10,  SACA: enzymes absent from KT2440,1.0,1.0,PASS
+10,  SAGA (Ara5P): enzymes absent from KT2440,3.0,3.0,PASS
+10,  BHAC: enzymes absent from KT2440,4.0,4.0,PASS
+11,  NH4 2 Native glycera: growth 0 = ceiling,0.508775,0.5088,PASS
+11,  NH4 2 SACA: growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 2 SAGA (Ara5P): growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 2 TaCo from GA: growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 5 Native glycera: growth 0 = ceiling,0.508775,0.5088,PASS
+11,  NH4 5 Native glycera: growth max ~ 09 realistic,0.225732,0.226,PASS
+11,  NH4 5 SACA: growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 5 SACA: growth max ~ 09 realistic,0.347603,0.3479,PASS
+11,  NH4 5 SAGA (Ara5P): growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 5 TaCo from GA: growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 10 Native glycera: growth 0 = ceiling,0.508775,0.5088,PASS
+11,  NH4 10 Native glycera: growth max ~ 09 realistic,0.0,0.0005,PASS
+11,  NH4 10 SACA: growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 10 SACA: growth max ~ 09 realistic,0.054853,0.0554,PASS
+11,  NH4 10 SAGA (Ara5P): growth 0 = ceiling,0.640354,0.6404,PASS
+11,  NH4 10 TaCo from GA: growth 0 = ceiling,0.640354,0.6404,PASS
+12,  A: SACA with the deletion reaches its expected yield,0.640354,0.6404,PASS
+12,  A: SACA without the deletion reaches the same yield,0.640354,0.6403537414965982,PASS
+12,  A: native dehydrogenase carries zero flux when ACPS is available,0.0,0.0,PASS
+12,  A: ACPS carries the full substrate rate,35.0,35.0,PASS
+12,  B: the two native decarboxylations account for half the carbon in,0.5,0.5,PASS
+12,  C: native polymer yield exceeds the naive 2-of-4 carbon fraction,1.0,1.0,PASS
+12,  C: SACA stays below the electron-balance ceiling,1.0,1.0,PASS
+12,  C: observed gain matches the reported 25.9 per cent,0.25862,0.259,PASS
