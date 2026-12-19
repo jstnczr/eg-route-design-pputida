@@ -9,7 +9,7 @@ reasoning is in the manuscript.
 
 Manuscript: IJSBP-2026-BIOL349-TEMPORADA, internal to BIOL 349 / ChE 565.
 
-This repository is archived on Zenodo: https://doi.org/10.5281/zenodo.25401403
+This repository is archived on Zenodo: https://doi.org/10.5281/zenodo.25401603
 Cite the DOI rather than this URL. A GitHub repository can change; the archived
 release cannot.
 
