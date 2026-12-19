@@ -35,9 +35,13 @@ both of its steps have sourced parameters.
 
 ## 2. Parameters sourced with caveats
 
-- **ACPS kcat (0.16 /s).** Not measured directly. Derived from the stated
-  kcat/Km of 3.21 /M/s and Km of 51 mM in Lu et al. 2019. Since ACPS dominates
-  SACA's cost entirely, SACA's enzyme cost is as uncertain as this derivation.
+- **ACPS kcat (0.16 /s).** Measured. Lu et al. 2019 report it directly in
+  Supplementary Fig. 12, as a fitted parameter beside Km = 0.05086 M and
+  kcat/Km = 3.21 /M/s, from a Michaelis-Menten curve across 0.1 to 110 mM
+  glycolaldehyde. Earlier versions of this repository and of the manuscript
+  described it as derived from the other two values; that was wrong, and it is
+  why requirement R4 is now recorded as met. Km is carried here as 51.0 mM,
+  rounded from 0.05086 M, and every cost figure was computed at that value.
 - **FSA_GA (16 /s, 0.2 mM).** Taken from the text of the source manuscript. The
   primary reference was not read directly.
 - **RPE (480 /s, 0.2 mM).** From *Streptococcus pyogenes*. BRENDA has no
@@ -86,7 +90,15 @@ be stated as an assumption to be tested, not as an established property.
   allosteric control, or transcriptional response.
 - Flux balance analysis has no enzyme capacity constraint, so a predicted flux
   may be unreachable with a realistic protein budget. The enzyme cost analysis
-  addresses this only for the route steps, not for the rest of metabolism.
+  addresses this only for the route steps, not for the rest of metabolism. For
+  SACA it is decisive: at the measured ACPS turnover number, `04b` puts the
+  required enzyme at 14.8 to 40.8 g/gDW against a cell protein content of about
+  0.5 g/gDW, so the route is not buildable as specified even though all eight
+  requirements are met.
+- Flux balance analysis returns an optimal flux distribution, not a kinetic
+  one. `12` finds glycolaldehyde dehydrogenase unused when ACPS is available,
+  which shows the cell does not need it, not that the enzyme would sit idle in
+  a real strain where the two compete for the same substrate.
 - Yields are optima. A real strain achieves some fraction of them.
 - Heterologous enzyme expression, folding, solubility and activity in
   *P. putida* are not modelled at all.

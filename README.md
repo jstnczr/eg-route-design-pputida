@@ -7,7 +7,11 @@ is not lost at glyoxylate carboligase.
 Supplementary to the manuscript and the poster. Code and outputs only. The
 reasoning is in the manuscript.
 
-Manuscript: to be added after peer review and final grading.
+Manuscript: IJSBP-2026-BIOL349-TEMPORADA, internal to BIOL 349 / ChE 565.
+
+This repository is archived on Zenodo: https://doi.org/10.5281/zenodo.25401403
+Cite the DOI rather than this URL. A GitHub repository can change; the archived
+release cannot.
 
 ## Run it
 
@@ -18,7 +22,7 @@ pip install -r requirements.txt
 python src/run_all.py
 ```
 
-About 15 minutes. Steps 03 and 04 download the eQuilibrator compound cache on
+About 25 minutes. Steps 03 and 04 download the eQuilibrator compound cache on
 first run, then it is cached.
 
 Scripts are independent. Any one can be run on its own.
@@ -33,8 +37,16 @@ Scripts are independent. Any one can be run on its own.
 | `04_criterion3_enzyme_cost.py` | Does enzyme cost separate them, and which step dominates? |
 | `05_is_the_gain_real.py` | Is the gain an artefact of uptake rate or maintenance ATP? |
 | `06_does_it_survive_low_oxygen.py` | Is it overflow metabolism that better aeration would remove? |
-| `07_does_it_survive_low_nitrogen.py` | Does it hold under the limitation the process runs under? |
+| `07_does_it_survive_low_nitrogen.py` | Does the ceiling hold as nitrogen tightens? |
+| `07b_nitrogen_native.py` | Same question for the native route. |
 | `08_what_it_is_worth.py` | What is it worth at consortium level? |
+| `04b_acps_sensitivity.py` | How does SACA's cost respond to the ACPS turnover number, and what protein does it demand? |
+| `09_nitrogen_two_regimes.py` | Ceiling against maximum growth, across ammonium bounds. |
+| `10_enzyme_inventory.py` | Which enzymes of each route are already native to KT2440? |
+| `11_production_envelope.py` | Does the advantage hold across growth rates at fixed ammonium? |
+| `12_carbon_and_electron_balance.py` | Where does the carbon go, and is the GCALDD deletion load-bearing? |
+
+Scripts `04b` and `07b` run after `04` and `07`; `run_all.py` orders them.
 
 ## Layout
 

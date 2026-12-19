@@ -148,6 +148,70 @@ because ethylene glycol carries only about a fifth of PET's carbon.
 
 ---
 
+## Enzyme inventory (R2)
+
+Derived from the gene-protein-reaction rules of iJN1463: a reaction carrying a
+PP_ locus tag is native to KT2440.
+
+| Route | Native in KT2440 | Absent | R2 | Script | Output |
+|---|---|---|---|---|---|
+| Native glycerate | GCALDD, GLYCTO1, GLXCL, HOXPRx | none | 0 | `10_enzyme_inventory.py` | `10_enzyme_inventory.csv` |
+| SACA | PTAr (PP_0774) | ACPS | 1 | `10` | `10_enzyme_inventory.csv` |
+| SAGA (Ara5P) | RPE (PP_0415), PTAr (PP_0774) | FSA_GA, KDSD, PKET | 3 | `10` | `10_enzyme_inventory.csv` |
+| TaCo from GA | PTAr (PP_0774) | GCS, GCC, TCR | 3 | `10` | `10_enzyme_inventory.csv` |
+| BHAC | none | BhcA, BhcB, BhcC, BhcD | 4 | `10` | `10_enzyme_inventory.csv` |
+
+## ACPS sensitivity and protein demand
+
+| Value | Number | Script | Output |
+|---|---|---|---|
+| SACA cost with ACPS at the default kcat of 10 /s | 0.6133 | `04b_acps_sensitivity.py` | `04b_acps_kcat_sweep.csv` |
+| Native cost for comparison at that setting | 0.6875 | `04b` | `04b_acps_kcat_sweep.csv` |
+| kcat at which SACA matches the native route on cost | 8.92 /s (56x) | `04b` | `04b_acps_crossover.csv` |
+| kcat at which SACA matches SAGA on cost | 35.67 /s (223x) | `04b` | `04b_acps_crossover.csv` |
+| ACPS required at the measured kcat | 0.3707 mmol/gDW | `04b` | `04b_acps_protein_budget.csv` |
+| As protein, 40 to 110 kDa subunit | 14.8 to 40.8 g/gDW | `04b` | `04b_acps_protein_budget.csv` |
+| Against a cell protein content of 0.5 g/gDW | 30 to 82 times | `04b` | `04b_acps_protein_budget.csv` |
+
+## Production envelope (R5)
+
+Ammonium held fixed, growth swept from zero to the maximum that bound permits,
+polymer maximised at each growth rate.
+
+| Value | Number | Script | Output |
+|---|---|---|---|
+| Gain over native across the envelope, NH4 bound 2 | 0.1273 to 0.1316 (spread 0.0043) | `11_production_envelope.py` | `11_production_envelope.csv` |
+| Gain over native across the envelope, NH4 bound 5 | 0.1219 to 0.1316 | `11` | `11_production_envelope.csv` |
+| Native yield at maximum growth, NH4 bound 5 | 0.2257 | `11` | `11_production_envelope.csv` |
+| SACA yield at maximum growth, NH4 bound 5 | 0.3476 (a gain of 54%) | `11` | `11_production_envelope.csv` |
+| SAGA at the same point | 0.3531 | `11` | `11_production_envelope.csv` |
+| TaCo from glycolaldehyde at the same point | 0.3556 | `11` | `11_production_envelope.csv` |
+| Gain at maximum growth, NH4 bound 10 | 0.0549 | `11` | `11_production_envelope.csv` |
+
+Endpoints are asserted against the earlier calculations: growth of zero must
+return the ceilings of 0.5088 and 0.6404, and maximum growth must reproduce
+`09_nitrogen_two_regimes.csv`. Report the gap between routes, not the ratio: at
+an NH4 bound of 10 the native yield reaches zero and the ratio diverges.
+
+## Carbon and electron balance
+
+| Value | Number | Script | Output |
+|---|---|---|---|
+| SACA yield with GCALDD deleted | 0.6404 | `12_carbon_and_electron_balance.py` | `12_carbon_electron_balance.csv` |
+| SACA yield with GCALDD left in place | 0.6404 | `12` | `12_carbon_electron_balance.csv` |
+| GCALDD flux when both branches are available | 0.0 | `12` | `00_checks.csv` |
+| ACPS flux when both branches are available | 35.0 | `12` | `00_checks.csv` |
+| CO2 released by glyoxylate carboligase, native | 17.81 | `12` | `12_carbon_electron_balance.csv` |
+| CO2 released by pyruvate dehydrogenase, native | 17.19 | `12` | `12_carbon_electron_balance.csv` |
+| The two together, of 70 carbon in | 35.00 (50.0%) | `12` | `00_checks.csv` |
+| Oxygen uptake, native | 39.4 | `12` | `12_carbon_electron_balance.csv` |
+| Oxygen uptake, SACA | 26.99 | `12` | `12_carbon_electron_balance.csv` |
+| ICDHyr and AKGDH flux, SACA | 12.59 each | `12` | `12_carbon_electron_balance.csv` |
+| Electron-balance ceiling, gamma(EG)/gamma(PHA) | 0.9259 | `12` | `12_carbon_electron_balance.csv` |
+| SACA as a fraction of that ceiling | 69% | `12` | `12_carbon_electron_balance.csv` |
+
+---
+
 ## Checks
 
 `results/00_checks.csv` records each computed value against the figure reported
